@@ -1,0 +1,17 @@
+version: '3.4'
+
+services:
+  friendzone:
+    ports:
+      - "8000:80"
+    build:
+      context: friendzone
+    volumes:
+      - ./friendzone/src:/var/www/html
+  bot:
+    build:
+      context: bot
+    environment:
+      - FLAG=flag{fake_flag_for_testing}
+    depends_on:
+      - friendzone
