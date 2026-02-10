@@ -1,0 +1,15 @@
+version: '3'
+
+services:
+  friendzone:
+    image: web-apachenight
+    container_name: web-apachenight-challenge
+    build: ./deploy
+    restart: always
+    ports:
+      - "8008:80"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 50M
